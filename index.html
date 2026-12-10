@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ni de aquí ni de allá: las recetas de mi familia</title>
+<meta name="claude:search" content="Un blog de recetas ecuatorianas escrito como el diario de William, hijo de padres de Loja que creció entre Ecuador y Estados Unidos. Tiene una página de inicio con su historia y un poco sobre Ecuador, y tres entradas con fotos y recetas: repe lojano, encebollado, y guaguas de pan con colada morada. Diseño cálido color durazno con tipografía serif grande, como un libro de cocina familiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, warm, personal — a son keeping his parents' recipes.
+   IDEA: a family recipe book you can flip through; each entry is a diary page.
+   PICTURE: the family's dishes, fanned like photos pulled from a recipe box.
+   COLOUR and TYPE: peach field, deep cocoa ink, chili red accent, Ecuador flag stripe; Fraunces + Figtree.
+   LAYOUT: centred hero, then story, Ecuador, recipe cards; each recipe = photo band, diary, recipe card. */
+:root{color-scheme:light dark;--bg:light-dark(#fdf8f1,#1c130f);--paper:light-dark(#f4eee6,#271b16);--peach:light-dark(#ffcc9e,#3a2419);--ink:light-dark(#3a2219,#f6e6d6);--soft:light-dark(#6e5348,#cbb3a3);--red:light-dark(#d41f17,#ff6a55);--line:light-dark(#e6dacd,#3e2c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:52px;padding:0 30px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;font-size:17px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[data-view]{display:none}[data-view].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.flag{display:flex;height:6px}.flag i{flex:2;background:#ffd100}.flag i+i{flex:1;background:#034ea2}.flag i+i+i{background:#ed1c24}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{font-family:Fraunces,serif;font-weight:800;font-size:20px;text-decoration:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500}
+.nav ul a:hover,.nav ul a[aria-current]{background:var(--peach)}
+</style>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio">Ni de aquí ni de allá</a>
+    <ul>
+      <li><a href="#inicio" data-nav="inicio">Inicio</a></li>
+      <li><a href="#repe-lojano" data-nav="repe-lojano">Repe lojano</a></li>
+      <li><a href="#encebollado" data-nav="encebollado">Encebollado</a></li>
+      <li><a href="#guaguas-de-pan" data-nav="guaguas-de-pan">Guaguas de pan</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============ INICIO ============ -->
+<style>
+.hero{background:var(--peach);text-align:center;padding-bottom:0;border-radius:0 0 clamp(24px,4vw,56px) clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(40px,7.4vw,96px);max-width:14ch;margin:0 auto}
+.hero .sub{font-size:clamp(18px,2vw,22px);margin:22px 0 4px}
+.hero .by{color:var(--soft);margin:0 0 28px}
+.fan{display:flex;justify-content:center;align-items:flex-end;margin-top:clamp(32px,5vw,56px);padding:0 4vw;transform:translateY(clamp(24px,4vw,48px))}
+.fan a{width:min(30vw,300px);aspect-ratio:4/5;border:clamp(6px,1vw,10px) solid #fffaf3;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(58,34,25,.45);transition:transform .35s;background:#fffaf3}
+.fan a img{width:100%;height:100%;object-fit:cover}
+.fan a:nth-child(1){transform:rotate(-7deg) translate(18%,6%)}
+.fan a:nth-child(2){transform:translateY(-6%);z-index:2}
+.fan a:nth-child(3){transform:rotate(7deg) translate(-18%,6%)}
+.fan a:hover{transform:translateY(-12%) rotate(0);z-index:3}
+.hero+.band{padding-top:clamp(70px,9vw,130px)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about h2,.ecu h2,.cards-h{font-size:clamp(34px,4.4vw,52px)}
+.about .quote{font-family:Fraunces,serif;font-size:clamp(24px,2.6vw,32px);line-height:1.2;font-weight:600;color:var(--red);margin:22px 0 0}
+.about p{margin:0 0 1em;max-width:62ch}
+.author{width:min(100%,340px);aspect-ratio:17/20;object-fit:cover;border-radius:22px;margin-top:28px;box-shadow:0 18px 40px -20px rgba(58,34,25,.5)}
+.sig{font-family:Fraunces,serif;font-style:italic;font-size:22px}
+.ecu{background:var(--paper)}
+.ecu-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ecu-grid p{max-width:62ch}
+.ph-text{border:2px dashed var(--line);border-radius:16px;padding:22px 24px;color:var(--soft);font-style:italic;margin:24px 0 0}
+.regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;padding:0;list-style:none}
+.regions li{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--soft)}
+.regions b{display:block;color:var(--ink);font-family:Fraunces,serif;font-size:19px}
+.ecu-img{border-radius:24px;overflow:hidden;aspect-ratio:3/2;box-shadow:0 18px 40px -20px rgba(58,34,25,.45)}.ecu-img img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:14px;color:var(--soft);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:32px}
+.card{display:flex;flex-direction:column;background:var(--paper);border-radius:22px;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(58,34,25,.5)}
+.card .ph{aspect-ratio:4/3;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#5f9b2f;color:#fff;font-weight:600;flex:none}
+.card h3{font-size:clamp(24px,2.3vw,30px)}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.more{margin-top:auto;padding-top:8px;font-weight:600;color:var(--red)}
+@media(max-width:860px){.about,.ecu-grid{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.card{flex-direction:row}.card .ph{width:38%;aspect-ratio:auto}}
+@media(max-width:520px){.card{flex-direction:column}.card .ph{width:auto;aspect-ratio:16/10}.regions{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section data-view="inicio" class="on">
+  <div class="band hero">
+    <div class="wrap">
+      <h1>Ni de aquí ni de allá: las recetas de mi familia</h1>
+      <p class="sub">Un blog de recetas de William</p>
+      <p class="by">por Carter, Hayden y Peter</p>
+      <a class="btn" href="#recetas" data-scroll="recetas">Empieza a cocinar <span aria-hidden="true">→</span></a>
+      <div class="fan">
+        <a href="#repe-lojano" aria-label="Repe lojano"><img src="img/repe-lojano.jpg" alt="Repe lojano con aguacate y quesillo"></a>
+        <a href="#guaguas-de-pan" aria-label="Guaguas de pan y colada morada"><img src="img/colada-guaguas.jpg" alt="Guaguas de pan con colada morada"></a>
+        <a href="#encebollado" aria-label="Encebollado"><img src="img/encebollado.jpg" alt="Encebollado con curtido de cebolla y tomate"></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="sobre">
+    <div class="wrap about">
+      <div>
+        <h2>Sobre el autor</h2>
+        <p class="quote">“Yo me siento ni de aquí ni de allá.”</p>
+        <img class="author" src="img/william.jpg" alt="William Ojeda con su chaqueta de chef">
+      </div>
+      <div>
+        <p>Me llamo William. Mis padres eran de Loja, Ecuador. Yo nací en Estados Unidos y crecí entre los dos países. Desde que murieron mis padres, extraño hasta las historias que ya me sabía de memoria, como la de aquella fiesta y el encebollado que comieron a la mañana siguiente.</p>
+        <p>Por eso, reuní aquí tres recetas de mi familia. Con cada una comparto un recuerdo mío o una historia que me contaron mis padres. Quiero que algún día mis hijos puedan preparar estos platos y saber cómo eran sus abuelos. Y si tú también sientes que eres de dos lugares, este blog es para ti.</p>
+        <p class="sig">— William</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band ecu" id="ecuador">
+    <div class="wrap ecu-grid">
+      <div>
+        <h2>Un poco de Ecuador</h2>
+        <p class="ph-text">Texto pendiente. Aquí va un poco sobre la historia del país, la migración en Ecuador y la comida ecuatoriana (unas 75 palabras).</p>
+      </div>
+      <figure style="margin:0">
+        <div class="ecu-img"><img src="img/bandera-ecuador.jpg" alt="Bandera de Ecuador: franjas amarilla, azul y roja con el escudo nacional"></div>
+        <figcaption class="cap">La bandera de Ecuador</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="band" id="recetas">
+    <div class="wrap">
+      <h2 class="cards-h">Recetas de la familia</h2>
+      <div class="cards">
+        <a class="card" href="#repe-lojano">
+          <div class="ph"><img src="img/repe-lojano.jpg" alt="" loading="lazy"></div>
+          <div class="tx">
+            <div class="meta"><span class="av">W</span><span>William · 14 de septiembre de 2003</span></div>
+            <h3>Repe lojano</h3>
+            <p>La sopa de Loja, la ciudad de mis padres, para la recepción del funeral.</p>
+            <span class="more">Leer la entrada →</span>
+          </div>
+        </a>
+        <a class="card" href="#encebollado">
+          <div class="ph"><img src="img/encebollado.jpg" alt="" loading="lazy"></div>
+          <div class="tx">
+            <div class="meta"><span class="av">W</span><span>William · 16 de septiembre de 2003</span></div>
+            <h3>Encebollado</h3>
+            <p>Lo que comieron mis padres la mañana después de conocerse en una fiesta en Nueva York.</p>
+            <span class="more">Leer la entrada →</span>
+          </div>
+        </a>
+        <a class="card" href="#guaguas-de-pan">
+          <div class="ph"><img src="img/colada-guaguas.jpg" alt="" loading="lazy"></div>
+          <div class="tx">
+            <div class="meta"><span class="av">W</span><span>William · 2 de noviembre de 2003</span></div>
+            <h3>Guaguas de pan y colada morada</h3>
+            <p>El Día de los Difuntos, lejos del cementerio donde están mis padres.</p>
+            <span class="more">Leer la entrada →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENTRADAS (shared styles) ============ -->
+<style>
+.post-hero{background:var(--peach)}
+.ph-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+.kicker{font-weight:600;color:var(--red);margin:0 0 14px}
+.post-hero h1{font-size:clamp(40px,6vw,76px)}
+.date{margin:18px 0 0;font-size:17px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tags li{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px}
+.post-photo{border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 24px 50px -24px rgba(58,34,25,.55);transform:rotate(2deg)}
+.post-photo img{width:100%;height:100%;object-fit:cover}
+.diary{max-width:720px;margin:0 auto;background:var(--paper);border-radius:22px;padding:clamp(24px,5vw,56px);background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);background-position:0 18px}
+.diary h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+.diary p{font-family:Fraunces,Georgia,serif;font-size:clamp(18px,1.8vw,20px);line-height:1.8;margin:0 0 1.1em}
+.diary p.lead::first-letter{float:left;font-size:3.4em;line-height:.85;font-weight:800;margin:.08em .08em 0 0;color:var(--red)}
+.sign{font-style:italic;text-align:right}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:1000px;margin:0 auto}
+.gallery figure{margin:0}.gallery img{width:100%;border-radius:18px;aspect-ratio:4/3;object-fit:cover}
+.recipe{max-width:1080px;margin:0 auto;background:var(--paper);border-radius:26px;padding:clamp(24px,4vw,52px);border-top:10px solid var(--red)}
+.recipe+.recipe{margin-top:32px}
+.recipe h2{font-size:clamp(32px,4vw,46px)}
+.recipe .intro{color:var(--soft);margin:12px 0 0;max-width:62ch}
+.rgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:28px}
+.recipe h3{font-size:24px;margin:0 0 12px}.recipe h4{font-family:Fraunces,serif;font-size:19px;margin:20px 0 6px}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{border-bottom:1px dashed var(--line)}
+.ing label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;font-size:16px}
+.ing input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.ing input:checked+span{text-decoration:line-through;color:var(--soft)}
+.ing ul{margin:0 0 8px 32px;padding:0;font-size:15px;color:var(--soft)}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px;font-size:16px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800}
+.why{max-width:1080px;margin:32px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.why div{background:var(--peach);border-radius:18px;padding:20px 22px}
+.why b{font-family:Fraunces,serif;font-size:21px;display:block;margin-bottom:4px}
+.src{font-size:14px;color:var(--soft);margin:22px 0 0}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto}
+.pager a{flex:1 1 260px;display:block;padding:18px 22px;border:2px solid var(--line);border-radius:18px;text-decoration:none}
+.pager a:hover{border-color:var(--red)}
+.pager small{display:block;color:var(--soft);font-size:14px}.pager b{font-family:Fraunces,serif;font-size:21px}
+.pager .nx{text-align:right}
+@media(max-width:760px){.ph-grid,.rgrid,.why{grid-template-columns:minmax(0,1fr)}.post-photo{aspect-ratio:4/3;transform:none}}
+</style>
+
+<!-- ============ RECETA 1: REPE LOJANO ============ -->
+<article data-view="repe-lojano">
+  <div class="band post-hero"><div class="wrap ph-grid">
+    <div>
+      <p class="kicker">Receta 1</p>
+      <h1>Repe lojano</h1>
+      <p class="date">Entrada: 14 de septiembre de 2003</p>
+      <ul class="tags"><li>La salida de Loja</li><li>La sequía</li><li>Lo que nunca supe de mis padres</li></ul>
+    </div>
+    <div class="post-photo"><img src="img/repe-lojano.jpg" alt="Repe lojano servido con aguacate y quesillo"></div>
+  </div></div>
+
+  <div class="band"><div class="diary">
+    <h2>Del diario</h2>
+    <p class="lead">El funeral es mañana y todavía no sé qué voy a decir. Todo lo que sé es que voy a cocinar para la recepción, porque la comida cuenta la historia de ellos… y de mí. Voy a preparar repe lojano, un plato tradicional de Loja, la ciudad de mis padres. Creo que este plato es perfecto para honrar su vida en Ecuador. Para hacer la sopa, se necesitan plátanos verdes, queso, ajo y cilantro.</p>
+    <p>Mis padres nacieron en Loja, Ecuador. Sus familias no se conocían, pero ahora sabemos que vivían muy cerca. Me gusta pensar en esto. En mi mente, es como la teoría del hilo invisible. Cuando todavía eran niños, hubo una sequía y la familia de mi padre tuvo que salir, no solo de la ciudad sino también del país. Mi mamá también se fue, con mi abuela, que se había casado otra vez. Fue en los años 60 cuando llegaron a los Estados Unidos. Al poco tiempo, se acostumbraron a sus nuevas vidas, aunque eran difíciles. Luego, crecieron allí. Desde que se mudaron hasta que yo nací, no visitaron su país.</p>
+    <p>No sé todo sobre la vida de mis padres, solo lo que me dijeron en el pasado. Pero me gusta imaginarlo. En cuanto regresé a los Estados Unidos el año pasado, comencé a pensar en cómo fue su vida. Es posible que odiaran los Estados Unidos cuando llegaron. Pero no tenían la opción de regresar a su vida anterior. Siempre que hablábamos sobre esta historia, había partes que ellos no recordaban con mucha claridad. Les dije cuando cumplí 15 años que quería que ellos me contaran todo cuando tuvieran tiempo, pero nunca pasó. Y ahora no tengo la oportunidad.</p>
+    <p class="sign">— William</p>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><section class="recipe">
+    <h2>La receta del repe lojano</h2>
+    <p class="intro">Una sopa cremosa de guineo verde con quesillo, típica de Loja.</p>
+    <div class="rgrid">
+      <div>
+        <h3>Ingredientes</h3>
+        <ul class="ing">
+          <li><label><input type="checkbox"><span>10 guineos verdes (o 6 plátanos verdes), pelados y picados en cubitos</span></label></li>
+          <li><label><input type="checkbox"><span>2 cucharadas de aceite</span></label></li>
+          <li><label><input type="checkbox"><span>1 cebolla blanca o cebolla perla picada en cubitos</span></label></li>
+          <li><label><input type="checkbox"><span>2 dientes de ajo machacados</span></label></li>
+          <li><label><input type="checkbox"><span>4 onzas de quesillo desmenuzado (o queso fresco o mozzarella)</span></label></li>
+          <li><label><input type="checkbox"><span>½ taza de leche o crema de leche</span></label></li>
+          <li><label><input type="checkbox"><span>1 manojo de cilantro picado finamente (casi ½ taza)</span></label></li>
+          <li><label><input type="checkbox"><span>8 tazas de agua (ajuste según el espesor que prefiera)</span></label></li>
+          <li><label><input type="checkbox"><span>Sal al gusto</span></label></li>
+        </ul>
+        <h4>Para servir</h4>
+        <ul class="ing">
+          <li><label><input type="checkbox"><span>Aguacate</span></label></li>
+          <li><label><input type="checkbox"><span>Quesillo o queso</span></label></li>
+          <li><label><input type="checkbox"><span>Ají o salsa picante al gusto</span></label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Preparación</h3>
+        <ol class="steps">
+          <li>Caliente el aceite en una olla y prepare un refrito con el aceite, el ajo y la cebolla.</li>
+          <li>Agregue las 8 tazas de agua y deje que hierva.</li>
+          <li>Agregue el guineo picado. El agua tiene que estar hirviendo para que el guineo no se oscurezca.</li>
+          <li>Cocine a temperatura media alta, revolviendo de vez en cuando, hasta que se suavice el guineo, aproximadamente 15 a 20 minutos.</li>
+          <li>Aplaste un poco del guineo para que espese.</li>
+          <li>Añada el quesillo desmenuzado, luego la leche, el cilantro y la sal.</li>
+          <li>Retire del fuego y sirva con tajas de aguacate, quesillo o queso, y ají.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="src">Receta adaptada de <a href="https://www.laylita.com/recetas/receta-de-repelojano/">Laylita.com</a>.</p>
+  </section></div>
+
+  <div class="band" style="padding-top:0"><nav class="pager" aria-label="Entradas">
+    <a href="#inicio"><small>← Volver</small><b>Inicio</b></a>
+    <a class="nx" href="#encebollado"><small>Siguiente receta →</small><b>Encebollado</b></a>
+  </nav></div>
+</article>
+
+<!-- ============ RECETA 2: ENCEBOLLADO ============ -->
+<article data-view="encebollado">
+  <div class="band post-hero"><div class="wrap ph-grid">
+    <div>
+      <p class="kicker">Receta 2</p>
+      <h1>Encebollado</h1>
+      <p class="date">Entrada: 16 de septiembre de 2003</p>
+      <ul class="tags"><li>La comida de la posfiesta</li><li>Un levantamuertos</li><li>La cura del chuchaqui</li></ul>
+    </div>
+    <div class="post-photo"><img src="img/encebollado.jpg" alt="Plato de encebollado con atún, yuca y curtido"></div>
+  </div></div>
+
+  <div class="band"><div class="diary">
+    <h2>Del diario</h2>
+    <p class="lead">Mis padres se conocieron en una pequeña fiesta de familias ecuatorianas en Nueva York. Mi mamá siempre me contaba que aquella noche se escuchaba música y todos bailaban. Mientras ella conversaba con sus amigas, mi papá se le acercó y la invitó a bailar. Los dos se divirtieron tanto que pasaron toda la noche bailando. A la mañana siguiente, fueron juntos a comer encebollado para curarse el chuchaqui.</p>
+    <p>A medida que se conocían mejor, descubrieron que compartían muchos recuerdos de Ecuador y los mismos sueños para el futuro en los Estados Unidos. Al poco tiempo, se casaron y, en los años siguientes, nacimos mis hermanos y yo. Recuerdo que los domingos nuestra casa olía a ceviche y a plátanos fritos. Cada vez que cocinábamos juntos, mis padres nos contaban historias de sus vidas en Ecuador.</p>
+    <p>Finalmente, mis padres decidieron regresar a Ecuador para que creciéramos rodeados de nuestra cultura. Nunca imaginé que algún día también me tocaría despedirme de Ecuador.</p>
+    <p class="sign">— William</p>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><section class="recipe">
+    <h2>La receta del encebollado de pescado</h2>
+    <p class="intro">Ahora que estoy de vuelta en Estados Unidos, guardo esta receta para los domingos cuando echo de menos comer con ellos.</p>
+    <div class="rgrid">
+      <div>
+        <h3>Ingredientes <span style="font-family:Figtree,sans-serif;font-size:15px;font-weight:500;color:var(--soft)">· 6 personas</span></h3>
+        <ul class="ing">
+          <li><label><input type="checkbox"><span>2 libras de atún fresco</span></label></li>
+          <li><label><input type="checkbox"><span>1 libra de yuca pelada</span></label></li>
+          <li><label><input type="checkbox"><span>2 tomates picados</span></label></li>
+          <li><label><input type="checkbox"><span>Media cebolla picada</span></label></li>
+          <li><label><input type="checkbox"><span>2 cucharadas de aceite</span></label></li>
+          <li><label><input type="checkbox"><span>2 cucharaditas de comino molido</span></label></li>
+          <li><label><input type="checkbox"><span>1 cucharadita de pimentón dulce</span></label></li>
+          <li><label><input type="checkbox"><span>8 tazas de agua</span></label></li>
+          <li><label><input type="checkbox"><span>5 ramitas de cilantro</span></label></li>
+          <li><label><input type="checkbox"><span>Sal al gusto</span></label></li>
+          <li><label><input type="checkbox"><span>Curtido de cebolla y tomate para servir</span></label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Preparación</h3>
+        <ol class="steps">
+          <li>Calienta el aceite en una olla. Sofríe la cebolla y los tomates con el comino, el pimentón y un poco de sal.</li>
+          <li>Agrega el agua y el cilantro. Cuando el caldo hierva, añade el atún y cocínalo unos 15 minutos. Saca el pescado y sepáralo en trozos.</li>
+          <li>Cuela el caldo y úsalo para cocinar la yuca. Cuando esté blanda, sácala, quítale la fibra del centro y córtala en pedazos pequeños.</li>
+          <li>Vuelve a poner la yuca y el atún en la olla. Calienta la sopa y sirve cada plato con una cucharada de curtido por encima.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="src">Receta adaptada de <a href="https://www.laylita.com/recetas/encebollado-de-pescado/">Laylita.com</a>.</p>
+  </section></div>
+
+  <div class="band" style="padding-top:0"><nav class="pager" aria-label="Entradas">
+    <a href="#repe-lojano"><small>← Receta anterior</small><b>Repe lojano</b></a>
+    <a class="nx" href="#guaguas-de-pan"><small>Siguiente receta →</small><b>Guaguas de pan</b></a>
+  </nav></div>
+</article>
+
+<!-- ============ RECETA 3: GUAGUAS DE PAN ============ -->
+<article data-view="guaguas-de-pan">
+  <div class="band post-hero"><div class="wrap ph-grid">
+    <div>
+      <p class="kicker">Receta 3</p>
+      <h1>Guaguas de pan y colada morada</h1>
+      <p class="date">Entrada: 2 de noviembre de 2003, Día de los Difuntos</p>
+      <ul class="tags"><li>La muerte</li><li>La reflexión</li><li>El futuro</li></ul>
+    </div>
+    <div class="post-photo"><img src="img/colada-guaguas.jpg" alt="Guaguas de pan decoradas junto a dos vasos de colada morada"></div>
+  </div></div>
+
+  <div class="band"><div class="diary">
+    <h2>Del diario</h2>
+    <p class="lead">Estoy preparando colada morada y guaguas de pan, que son comidas tradicionales en Ecuador para el Día de los Difuntos. El color morado representa la sangre y la vida. Las guaguas tienen la forma de un niño. Es una manera de recordar a los difuntos. Normalmente, las familias van al cementerio y comparten la comida allí, pero estoy en los Estados Unidos y no puedo visitar a mis padres.</p>
+    <p>Hace un año que emprendí solo el trayecto de regreso a los Estados Unidos para continuar mis estudios, pero todavía no me he acostumbrado a mi vida aquí. Me siento como un huésped aunque nací aquí. Y en Ecuador, lo mismo, porque soy americano. Soy un híbrido. Yo me siento ni de aquí ni de allá. No sé qué hacer con mi vida, pero necesito aguantar hasta que termine la escuela y, después, haré una vida lo mejor que pueda. Es lo que ellos habrían querido.</p>
+    <p>En el futuro, cuando tenga mis propios hijos, les enseñaré a cocinar la comida de nuestra historia. Quiero que entiendan sus raíces. Mi único deseo fue que mis padres pudieran estar allí. Si hubiera sabido que no tendría más tiempo con ellos, les habría pedido sus recetas antes de que no pudiera.</p>
+    <p>Extraño a ellos. Sé que han sacrificado mucho para mí. Cuando la comida esté lista, pondré dos guaguas y dos vasos de colada al lado de su foto.</p>
+    <p class="sign">— William</p>
+  </div></div>
+
+  <div class="band" style="padding-top:0">
+    <div class="gallery">
+      <figure><img src="img/guaguas-canasta.jpg" alt="Canasta de guaguas de pan decoradas con merengue de colores" loading="lazy"><figcaption class="cap">Guaguas decoradas con merengue de colores.</figcaption></figure>
+      <figure><img src="img/colada-guaguas.jpg" alt="Colada morada con canela y fresas" loading="lazy" style="object-position:50% 70%"><figcaption class="cap">Colada morada, servida caliente con canela.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="band" style="padding-top:0"><section class="recipe">
+    <h2>Guaguas de pan</h2>
+    <p class="intro">Pan dulce en forma de niño, relleno de manjar o mermelada.</p>
+    <div class="rgrid">
+      <div>
+        <h3>Ingredientes</h3>
+        <h4 style="margin-top:0">Masa</h4>
+        <ul class="ing">
+          <li><label><input type="checkbox"><span>2 kilos de harina</span></label></li>
+          <li><label><input type="checkbox"><span>240 g de azúcar (120 g por cada kilo de harina)</span></label></li>
+          <li><label><input type="checkbox"><span>40 g de sal (20 g por cada kilo)</span></label></li>
+          <li><label><input type="checkbox"><span>120 g de leche en polvo (60 g por cada kilo)</span></label></li>
+          <li><label><input type="checkbox"><span>40 g de levadura (20 g por cada kilo)</span></label></li>
+          <li><label><input type="checkbox"><span>Grasa (35 %), dividida así:</span></label>
+            <ul><li>400 g de margarina</li><li>300 g de manteca</li></ul></li>
+          <li><label><input type="checkbox"><span>10 huevos enteros y 10 yemas</span></label></li>
+          <li><label><input type="checkbox"><span>400 ml de agua</span></label></li>
+          <li><label><input type="checkbox"><span>Esencia de mantequilla</span></label></li>
+          <li><label><input type="checkbox"><span>Relleno al gusto (manjar, mermelada, etc.), unos 30 g por guagua</span></label></li>
+          <li><label><input type="checkbox"><span>Huevo para pintar</span></label></li>
+        </ul>
+        <h4>Merengue (para decorar)</h4>
+        <ul class="ing">
+          <li><label><input type="checkbox"><span>2 claras de huevo</span></label></li>
+          <li><label><input type="checkbox"><span>300 g de azúcar</span></label></li>
+          <li><label><input type="checkbox"><span>Colorante vegetal</span></label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Preparación</h3>
+        <ol class="steps">
+          <li>Amasar hasta que la masa esté elástica, o mezclar los ingredientes en una máquina hasta obtener la misma consistencia.</li>
+          <li>Formar bolas de masa y dejarlas reposar 20 minutos.</li>
+          <li>Aplastar cada bola y poner unos 30 g del relleno que prefiera (manjar, mermelada, etc.).</li>
+          <li>Enrollar y hundir una parte de la masa para simular una cabeza.</li>
+          <li>Untar con huevo para que el pan tenga brillo.</li>
+          <li>Hornear a 160 °C durante 15 minutos.</li>
+          <li>Decorar con el merengue.</li>
+        </ol>
+        <h4>Merengue</h4>
+        <ol class="steps">
+          <li>Mezclar todo en una bolsa plástica.</li>
+          <li>Cortar una punta de la bolsa y usarla para decorar.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="recipe">
+    <h2>Colada morada</h2>
+    <p class="intro">Una bebida espesa y caliente de maíz morado, frutas y especias.</p>
+    <div class="rgrid">
+      <div>
+        <h3>Ingredientes</h3>
+        <ul class="ing">
+          <li><label><input type="checkbox"><span>4 litros de agua</span></label></li>
+          <li><label><input type="checkbox"><span>250 g de harina de maíz morado</span></label></li>
+          <li><label><input type="checkbox"><span>500 g de mortiño</span></label></li>
+          <li><label><input type="checkbox"><span>250 g de mora</span></label></li>
+          <li><label><input type="checkbox"><span>1 piña fresca (cortada en cubos)</span></label></li>
+          <li><label><input type="checkbox"><span>8 naranjillas</span></label></li>
+          <li><label><input type="checkbox"><span>1 lb (450 g) de fresas (cortadas)</span></label></li>
+          <li><label><input type="checkbox"><span>1 babaco (cortado)</span></label></li>
+          <li><label><input type="checkbox"><span>5 clavos de olor</span></label></li>
+          <li><label><input type="checkbox"><span>5 ishpingo (o anís estrellado)</span></label></li>
+          <li><label><input type="checkbox"><span>4 palitos de canela</span></label></li>
+          <li><label><input type="checkbox"><span>2 tazas de azúcar (ajustar al gusto)</span></label></li>
+          <li><label><input type="checkbox"><span>2 hojas de naranja</span></label></li>
+          <li><label><input type="checkbox"><span>Pimienta dulce al gusto</span></label></li>
+          <li><label><input type="checkbox"><span>Hierba luisa o cedrón (opcional)</span></label></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Preparación</h3>
+        <ol class="steps">
+          <li>En una olla grande, hervir 4 litros de agua junto con las especias: clavos de olor, canela, ishpingo, pimienta dulce, hojas de naranja y hierba luisa. Dejar hervir durante unos 20 minutos para que se infusionen bien los sabores.</li>
+          <li>En un recipiente aparte, mezclar la harina de maíz morado con aproximadamente 300 ml de agua hasta obtener una pasta homogénea. Esto ayudará a evitar grumos al integrarla más tarde.</li>
+          <li>En otra olla, colocar los trozos de piña y babaco con un poco de azúcar y cocinar a fuego medio hasta que estén tiernos. Reservar.</li>
+          <li>Licuar el mortiño, las moras y las naranjillas hasta obtener un puré. Cernir para separar el jugo.</li>
+          <li>Una vez que el agua aromática ha hervido, colar para retirar las especias sólidas y volver a poner el líquido en la olla.</li>
+          <li>Agregar lentamente el puré obtenido en el paso anterior al agua caliente mientras se revuelve constantemente.</li>
+          <li>Con un colador o tamiz, añadir lentamente la harina hidratada al líquido caliente sin dejar de revolver para evitar grumos.</li>
+          <li>Cocinar a fuego lento durante unos 20 minutos o hasta que espese adecuadamente.</li>
+          <li>Finalmente, incorporar las frutas cocidas (piña y babaco) junto con las fresas cortadas. Cocinar unos minutos más para que todos los sabores se integren.</li>
+          <li>Ajustar el dulce añadiendo más azúcar o panela al gusto.</li>
+          <li>Servir caliente en tazas, acompañada con guaguas de pan.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="why">
+    <div><b>Colada morada</b>El morado del maíz y de las moras representa la sangre y la vida.</div>
+    <div><b>Guagua</b>En kichwa, “guagua” quiere decir niño. El pan recuerda a los que ya no están.</div>
+  </div>
+  </div>
+
+  <div class="band" style="padding-top:0"><nav class="pager" aria-label="Entradas">
+    <a href="#encebollado"><small>← Receta anterior</small><b>Encebollado</b></a>
+    <a class="nx" href="#inicio"><small>Volver →</small><b>Inicio</b></a>
+  </nav></div>
+</article>
+</main>
+
+<style>
+footer{background:var(--ink);color:var(--bg);margin-top:clamp(24px,4vw,56px)}
+.foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer h2{font-size:28px;color:var(--bg)}footer p,footer li{font-size:15px;opacity:.85;margin:6px 0}
+footer ul{list-style:none;padding:0;margin:0}footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.note{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:20px;margin-top:8px;font-size:14px;max-width:80ch}
+@media(max-width:700px){.foot{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band">
+  <div class="wrap foot">
+    <div>
+      <h2>Ni de aquí ni de allá</h2>
+      <p>Un blog de recetas de William, por Carter, Hayden y Peter.</p>
+    </div>
+    <div>
+      <p><b>Recetas</b></p>
+      <ul><li><a href="#repe-lojano">Repe lojano</a></li><li><a href="#encebollado">Encebollado</a></li><li><a href="#guaguas-de-pan">Guaguas de pan y colada morada</a></li></ul>
+    </div>
+    <div>
+      <p><b>Fuentes</b></p>
+      <ul><li><a href="https://www.laylita.com/recetas/receta-de-repelojano/">Laylita: repe lojano</a></li><li><a href="https://www.laylita.com/recetas/encebollado-de-pescado/">Laylita: encebollado</a></li></ul>
+    </div>
+    <p class="note">Este blog es un proyecto de clase. La historia de William es ficción, inspirada en el testimonio de William Ojeda en el sitio Yale en primera persona. Algunos detalles, como la muerte de sus padres, son inventados.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const views = [...document.querySelectorAll('[data-view]')];
+  const names = views.map(v => v.dataset.view);
+  const show = () => {
+    const h = location.hash.slice(1);
+    let name = names.includes(h) ? h : 'inicio';
+    views.forEach(v => v.classList.toggle('on', v.dataset.view === name));
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      if (a.dataset.nav === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    const sec = !names.includes(h) && h ? document.getElementById(h) : null;
+    if (sec) sec.scrollIntoView(); else window.scrollTo(0, 0);
+    const t = views.find(v => v.dataset.view === name).querySelector('h1');
+    document.title = name === 'inicio' ? 'Ni de aquí ni de allá: las recetas de mi familia' : t.textContent + ' · Ni de aquí ni de allá';
+  };
+  document.querySelectorAll('[data-scroll]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById(a.dataset.scroll).scrollIntoView({behavior: 'smooth'});
+  }));
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
